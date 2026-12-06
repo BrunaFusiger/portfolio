@@ -1,0 +1,48 @@
+title: Pintell
+heroImage: /media/garden/pintell/cover.png
+heroAlt: Pintell panel with three comments ready to send to Claude
+tags:
+  - Open Source
+  - Claude Code
+  - Dev Tool
+
+body:
+  - type: prose
+    paragraphs:
+      - "I run a lot of agents at once. Sometimes it's a mess explaining to each one exactly what I want it to change."
+
+  - type: highlighted
+    text: "So I made Figma-style comments for localhost."
+
+  - type: prose
+    paragraphs:
+      - "📌 Pin a note"
+      - "💻 Trigger Claude"
+      - "No copy-paste."
+
+  - type: video
+    src: /media/garden/pintell/launch.mp4
+    placeholderLabel: Pintell launch video
+    alt: Pinning two comments on a dashboard, sending them to Claude Code and getting the replies next to each pin
+    caption: The launch video, as posted on X
+    variant: bare
+    aspect: "auto"
+
+  - type: subheading
+    text: How it works
+
+  - type: media
+    src: /media/garden/pintell/how-it-works.png
+    alt: Diagram of the browser sending a pinned comment through a local bridge to Claude Code, and the reply coming back to the pin
+    aspect: 'auto'
+    variant: bare
+
+  - type: prose
+    paragraphs:
+      - "Pin\nPress ⌘ C F and click anything. The comment carries the file, the line and a screenshot."
+      - "Send\nA tiny local bridge hands it to the Claude Code session you pick."
+      - "Reply\nClaude edits the code and answers right where you pinned it."
+
+  - type: prose
+    paragraphs:
+      - "It's OSS if you wanna try it or help out ;) [GitHub](https://github.com/BrunaFusiger/pintell)"

@@ -1,6 +1,14 @@
 /** All garden slugs (/garden index + SectionGarden marquee on home). */
 export const GARDEN_ITEMS = [
   {
+    slug: 'pintell',
+    title: 'Pintell',
+    tags: 'Open Source · Claude Code',
+    seoDescription: 'Pintell is an open source tool for pinning comments on a running web app and sending them to Claude Code, which changes the code and replies next to each pin. Built by Bruna Fusiger.',
+    coverImage: '/media/garden/pintell/cover.png',
+    coverAlt: 'Pintell panel with three comments ready to send to Claude',
+  },
+  {
     slug: 'philipp-plein-fw26',
     title: 'Philipp Plein FW26',
     tags: 'Generative AI · Creative Direction',

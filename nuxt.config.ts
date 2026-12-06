@@ -56,6 +56,7 @@ export default defineNuxtConfig({
     '@nuxtjs/sitemap',
     '@nuxt/content',
     '@posthog/nuxt',
+    'pintell/nuxt',
   ],
 
   /**

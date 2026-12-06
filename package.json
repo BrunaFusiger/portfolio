@@ -34,10 +34,12 @@
   },
   "trustedDependencies": [
     "@parcel/watcher",
+    "better-sqlite3",
     "esbuild"
   ],
   "devDependencies": {
     "@types/three": "0.187.0",
+    "pintell": "0.3.10",
     "prettier": "3.9.6",
     "typescript": "5.9.3",
     "vue-tsc": "3.3.14"

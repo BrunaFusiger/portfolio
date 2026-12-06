@@ -16,7 +16,7 @@ function isExternal(href: string) {
 </script>
 
 <template>
-  <p class="case-study-prose">
+  <p class="case-study-prose whitespace-pre-line">
     <template v-for="(seg, i) in segments" :key="i">
       <span v-if="seg.type === 'text'">{{ seg.value }}</span>
       <a

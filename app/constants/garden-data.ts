@@ -1,6 +1,14 @@
 /** All garden slugs (/garden index + SectionGarden marquee on home). */
 export const GARDEN_ITEMS = [
   {
+    slug: 'sbb-headphones',
+    title: 'SBB Headphones Nudge',
+    tags: 'Concept · Product Design',
+    seoDescription: 'Unsolicited concept for SBB Mobile: one kind, private nudge to use headphones when your phone plays out loud on the train. Product design by Bruna Fusiger, not affiliated with SBB.',
+    coverImage: '/media/garden/sbb-headphones/cover.png',
+    coverAlt: 'Hand holding a phone on a Swiss train with the Alps outside, showing the SBB Mobile travel tip "Your phone is playing out loud"',
+  },
+  {
     slug: 'pintell',
     title: 'Pintell',
     tags: 'Open Source · Claude Code',

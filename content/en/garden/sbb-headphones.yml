@@ -1,0 +1,59 @@
+title: SBB Quiet Ride
+heroImage: /media/garden/sbb-headphones/cover.png
+heroAlt: Hand holding a phone on a Swiss train with the Alps outside, showing the SBB Mobile travel tip "Your phone is playing out loud"
+tags:
+  - Concept
+  - Product Design
+  - Mobile
+
+body:
+  - type: disclaimer
+    text: "Unsolicited concept, not affiliated with SBB. Typeface and icons are stand-ins."
+
+  - type: prose
+    paragraphs:
+      - "We've all been in that carriage. Someone is watching videos with the sound on, everyone hears it, and nobody says anything."
+      - "Most of the time they're not rude. They just forgot."
+
+  - type: highlighted
+    text: "So what if SBB Mobile reminded them, kindly and privately, before anyone else has to?"
+
+  - type: prose
+    paragraphs:
+      - "You're on a trip and your phone is playing through the speaker. The app sends one nudge to grab your headphones. Once per trip, no microphone, no blame."
+
+  - type: subheading
+    text: Why I made it
+
+  - type: prose
+    paragraphs:
+      - "This year Switzerland Tourism launched [Travel with care](https://www.myswitzerland.com/en/planning/about-switzerland/travel-with-care/), asking people to keep the noise down."
+      - "Other operators try to solve this with posters. But a poster talks to everyone, and the problem is one person at one moment. The app already knows you're on a trip, so it's the right place to say it."
+
+  - type: video
+    src: /media/garden/sbb-headphones/flow.mp4
+    placeholderLabel: Headphones nudge flow
+    alt: A video app plays out loud, an SBB Mobile notification drops in, the app opens with a bottom sheet showing a traveller putting on headphones, and the sheet closes after tapping Got it
+    caption: The whole flow, prototyped in Figma
+    variant: bare
+    aspect: "auto"
+    maxWidth: sm
+
+  - type: subheading
+    text: How I made the illustration
+
+  - type: media
+    src: /media/garden/sbb-headphones/illustration.png
+    alt: Illustrated woman in a red scarf on a train seat, holding headphones in front of her, with green hills outside the window
+    caption: I made the traveller with ChatGPT 6.3 Max (OpenAI GPT Image)
+    aspect: "auto"
+    variant: bare
+    rounded: true
+
+  - type: video
+    src: /media/garden/sbb-headphones/illustration.mp4
+    placeholderLabel: Traveller putting on headphones
+    alt: The illustrated traveller puts on her headphones and smiles while the landscape passes by the train window
+    caption: Then I animated it with Omni 1.2 Flash in Google Flow
+    variant: bare
+    aspect: "auto"

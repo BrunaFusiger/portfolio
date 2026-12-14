@@ -111,6 +111,7 @@ export default defineNuxtConfig({
 
   vite: {
     build: {
+      chunkSizeWarningLimit: 550,
       rollupOptions: {
         onwarn(warning, warn) {
           if (warning.code === 'SOURCEMAP_BROKEN') return

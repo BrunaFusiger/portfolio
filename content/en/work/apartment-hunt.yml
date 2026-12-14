@@ -1,0 +1,206 @@
+title: Apartment hunt
+
+subtitle: A members-only tool for the messiest part of moving to Switzerland, keeping track of the apartment search.
+
+tags:
+  - UX/UI
+  - product design
+  - problem framing
+  - tool
+  - kanban
+  - maps
+  - B2C
+  - Swiss rental market
+
+scrollytelling:
+  - title: Role
+    label: Design engineer
+    image: /media/illustrations/job.png
+
+  - title: Timeline
+    label: Nov 2026 - Dec 2026
+    image: /media/illustrations/calendar.png
+
+  - title: Team
+    label: 1 design engineer
+    image: /media/illustrations/team.png
+
+  - title: Tools
+    label: Claude Code, Claude skills, Cloudflare R2
+    image: /media/illustrations/tool.png
+
+sections:
+  - type: heading
+    text: Project overview
+
+  - type: scrollytelling
+
+  - type: prose
+    paragraphs:
+      - "Finding an apartment in Zurich is hard. Everyone who moved here has a story about it."
+      - "We have ours too. And when we looked back at it, the worst part was not finding the apartment. It was organizing the search."
+      - "Apartment hunt is a tool inside the [Euvetia platform](/work/euvetia-platform) that keeps the whole search in one place, from the areas you want to live in to the day of the viewing."
+      - "I worked on it alone, as a design engineer. I designed it and built the front end and the back end with Claude Code, using my own skills for Euvetia's design system and design references. The images are stored in a Cloudflare R2 bucket."
+
+  - type: video
+    src: /media/cases/apartment-hunt/launch.mp4
+    poster: /media/cases/apartment-hunt/launch-poster.jpg
+    placeholderLabel: Apartment hunt launch video
+    alt: Creating a search area in Zurich, saving a Flatfox listing, booking a viewing by email and moving the apartment across the tracking board
+    caption: "Launch video."
+    variant: bare
+    aspect: "auto"
+
+  - type: heading
+    text: The problem
+
+  - type: prose
+    paragraphs:
+      - "Looking for an apartment in Switzerland is not one task. It is many small ones, spread across many places, all happening at the same time."
+
+  - type: bullets
+    items:
+      - alerts arriving all day from Homegate, ImmoScout24, Flatfox, Comparis, Newhome and Facebook groups
+      - searches in several towns at once, because good public transport makes a longer commute realistic
+      - the same filters set up again on every portal
+      - emails to agencies, application forms and viewing dates scattered across the inbox and the calendar
+      - no clear record of who you already contacted, or which apartment a reply is about
+
+  - type: prose
+    paragraphs:
+      - "Without a tool, all of this lives in a spreadsheet, a notes app and a lot of open tabs."
+      - "And it all runs against the clock."
+
+  - type: stat
+    value: "~2,000"
+    description: apartments listed in the city of Zurich every month (City of Zurich, August 2026)
+
+  - type: prose
+    paragraphs:
+      - "Good apartments are often gone within hours. If you spend those hours working out whether you already wrote to an agency, you lose the apartment."
+
+  - type: heading
+    text: Who it is for
+
+  - type: prose
+    paragraphs:
+      - "Euvetia's members are Brazilians with European passports moving to Switzerland. For most of them, this is the first time renting here."
+      - "They don't know the portals yet. They don't know which towns around Zurich are a short train ride away. The application forms and letters are in German, French or Italian. They are learning how renting works while they search."
+      - "So the problem was not only the volume. It was the volume and the unfamiliarity together."
+
+  - type: highlighted
+    text: "The hard part was never a lack of listings. It was keeping track of them."
+
+  - type: heading
+    text: The questions behind the search
+
+  - type: prose
+    paragraphs:
+      - "The tool is built around the questions people ask themselves again and again during a search:"
+
+  - type: bullets
+    items:
+      - Where do I want to live, and what can I get there for my budget?
+      - Is this listing worth my time?
+      - How far is it from work, or from my kids' school?
+      - Did I already write to them? What did they answer?
+      - When is the viewing, and what did I send them?
+
+  - type: prose
+    paragraphs:
+      - "Each question became one part of the tool."
+
+  - type: heading
+    text: One place for the whole search
+
+  - type: subheading
+    text: Areas, not cities
+
+  - type: prose
+    paragraphs:
+      - "You start by marking the areas where you want to live on a map, by postal code. Zurich alone has dozens of them, and the towns around it have their own."
+      - "Each area keeps its rent, rooms and living space. These are the same values you set in the portals, so any apartment outside them gets flagged."
+      - "Postal codes don't follow town borders. Some codes cover only a small piece of Winterthur and belong to another town, so they stay out of the search unless you pick them."
+      - "From each area, Homegate, ImmoScout24 and Flatfox open with the search already set up. The sites that don't allow it get a link you save once."
+
+  - type: media
+    src: /media/cases/apartment-hunt/area-postal-codes.png
+    alt: New search area dialog with a map of Winterthur, its postal codes selected in red and the codes that belong to other towns left grey
+    caption: "Creating a search area for Winterthur. Screens are in Portuguese, the language of our users."
+    variant: bare
+    aspect: "auto"
+    rounded: true
+
+  - type: subheading
+    text: Any listing, one link
+
+  - type: prose
+    paragraphs:
+      - "Listings come from everywhere, so saving one has to work for every site. You paste the link. Flatfox links fill in the photo, title and address on their own. The others are saved as links you can complete."
+      - "When a site doesn't share its photo, you can drop one in or paste it."
+
+  - type: media
+    src: /media/cases/apartment-hunt/add-listing.png
+    alt: Add apartment form with a photo drop zone, a field for the listing link, a title and an address
+    caption: "Adding an apartment starts with the listing link."
+    variant: bare
+    aspect: "auto"
+    rounded: true
+    maxWidth: md
+
+  - type: subheading
+    text: The commute on every card
+
+  - type: prose
+    paragraphs:
+      - "Choosing between towns is really choosing a commute. You add the places that matter to you, like work or your kids' school, and every apartment shows how long it takes to get there by public transport, leaving on the next working day at 8:00."
+
+  - type: media
+    src: /media/cases/apartment-hunt/commutes.png
+    alt: Commutes section of an apartment card with the distance and travel time to work and to the kids' school
+    caption: "Commutes are calculated for every place you add."
+    variant: bare
+    aspect: "auto"
+    rounded: true
+
+  - type: subheading
+    text: A board that shows where you are
+
+  - type: prose
+    paragraphs:
+      - "Each apartment moves through the same stages: saved, contacted, applied and viewing booked. The card keeps the dates, the application form you sent and the viewing time, which you can add to your calendar."
+      - "The first time you open the board, a small animated hint shows how to drag a card to the next stage. Dragging isn't the only way: the stage can also be changed inside the card."
+
+  - type: media
+    src: /media/cases/apartment-hunt/drag-hint.png
+    alt: Hint above the board showing a card being dragged from saved to contacted
+    caption: "The hint that explains the board."
+    variant: bare
+    aspect: "auto"
+
+  - type: prose
+    paragraphs:
+      - "There is also a column for apartments that didn't work out. Rejection is part of renting in Zurich, and keeping a record of it means you don't write to the same agency twice."
+
+  - type: media
+    src: /media/cases/apartment-hunt/tracking.png
+    alt: Tracking board with apartments in the contacted, applied and viewing booked columns, each showing its commute times
+    caption: "The tracking board, with the commute on every card."
+    variant: bare
+    aspect: "auto"
+
+  - type: heading
+    text: What it doesn't try to do
+
+  - type: prose
+    paragraphs:
+      - "The tool doesn't try to replace the portals. People keep searching where the apartments are. Apartment hunt only holds what happens around the search."
+      - "It sits next to the rest of Euvetia's rental content: a step-by-step video on renting, a documents checklist, and application and reference letter templates in German, French, Italian and English."
+
+  - type: heading
+    text: Where it is now
+
+  - type: prose
+    paragraphs:
+      - "Apartment hunt launched to members in early December 2026, announced with a video in the members' group."
+      - "It is still too early for results, so I am not sharing numbers yet."

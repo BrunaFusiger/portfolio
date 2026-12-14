@@ -1,6 +1,14 @@
 /** All garden slugs (/garden index + SectionGarden marquee on home). */
 export const GARDEN_ITEMS = [
   {
+    slug: 'sbb-headphones',
+    title: 'SBB Headphones Nudge',
+    tags: 'Concept · Product Design',
+    seoDescription: 'Unsolicited concept for SBB Mobile: one kind, private nudge to use headphones when your phone plays out loud on the train. Product design by Bruna Fusiger, not affiliated with SBB.',
+    coverImage: '/media/garden/sbb-headphones/cover.png',
+    coverAlt: 'Hand holding a phone on a Swiss train with the Alps outside, showing the SBB Mobile travel tip "Your phone is playing out loud"',
+  },
+  {
     slug: 'pintell',
     title: 'Pintell',
     tags: 'Open Source · Claude Code',
@@ -9,20 +17,20 @@ export const GARDEN_ITEMS = [
     coverAlt: 'Pintell panel with three comments ready to send to Claude',
   },
   {
-    slug: 'philipp-plein-fw26',
-    title: 'Philipp Plein FW26',
-    tags: 'Generative AI · Creative Direction',
-    seoDescription: 'Self-initiated generative-AI campaign study for Philipp Plein FW26—AI-produced launch film, editorials and packshots under human creative direction, with research-backed UX improvements. Concept study by Bruna Fusiger.',
-    coverImage: '/media/garden/philipp-plein-fw26/campaign-01.png',
-    coverAlt: 'AI-generated campaign key visual for the FW26 concept study — a couple with a wolf in the snow',
-  },
-  {
     slug: 'zytouch',
     title: 'ZYtouch',
     tags: 'Graphic Design · Innovation',
     seoDescription: 'Interactive physical portfolio for Zytro—100+ printed pages, embedded circuits, and a connected app. Graphic design and cross-functional innovation by Bruna Fusiger.',
     coverImage: '/media/garden/zytouch/mockup.png',
     coverAlt: 'Cover of the movie Forrest Gump',
+  },
+  {
+    slug: 'philipp-plein-fw26',
+    title: 'Philipp Plein FW26',
+    tags: 'Generative AI · Creative Direction',
+    seoDescription: 'Self-initiated generative-AI campaign study for Philipp Plein FW26—AI-produced launch film, editorials and packshots under human creative direction, with research-backed UX improvements. Concept study by Bruna Fusiger.',
+    coverImage: '/media/garden/philipp-plein-fw26/campaign-01.png',
+    coverAlt: 'AI-generated campaign key visual for the FW26 concept study — a couple with a wolf in the snow',
   },
   {
     slug: 'anima-digitale',

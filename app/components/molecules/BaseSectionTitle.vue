@@ -27,7 +27,7 @@ withDefaults(
         v-else
         :id="titleId"
         class="min-w-0 flex-1 font-heading font-semibold text-default [overflow-wrap:anywhere]"
-        :class="as === 'h1' ? 'text-[28px] leading-8 md:text-[32px] md:leading-10' : 'text-lg leading-6 md:text-xl md:leading-7'"
+        :class="as === 'h1' ? 'text-[28px] leading-8 md:text-[32px] md:leading-10' : 'text-lg leading-6 md:text-xl md:leading-7 xl:text-2xl xl:leading-8'"
       >
         {{ title }}
       </component>

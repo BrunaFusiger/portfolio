@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
         <BaseQuote class="relative z-10 w-full" text="Design is like a box of chocolates: you never know what you'll find, but if you're lucky, it's a memorable surprise." />
         <div class="flex w-full max-w-[1120px] flex-col items-center">
           <div class="relative w-full shrink-0">
-            <FooterBenchSvg class="relative z-0 w-full" />
+            <LazyFooterBenchSvg hydrate-on-visible class="relative z-0 w-full" />
             <!-- md+: hand-drawn arrow — public/media/utils/arrow-red.png -->
             <div
               v-if="isMdUp && !prefersReducedMotion"

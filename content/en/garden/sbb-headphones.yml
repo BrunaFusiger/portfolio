@@ -40,6 +40,28 @@ body:
     maxWidth: sm
 
   - type: subheading
+    text: How feasible is it?
+
+  - type: prose
+    paragraphs:
+      - "From my research, I understood that the phone needs four signals:"
+
+  - type: bullets
+    items:
+      - You're on a trip, which SBB Mobile already knows from EasyRide or a saved journey
+      - Audio is playing
+      - It's coming out of the phone speaker, not headphones
+      - The volume is above zero
+
+  - type: prose
+    paragraphs:
+      - "The app never needs to know what's playing, and it never uses the microphone. Android can check this in the background. iOS mostly allows it only while the app is open, so Apple's review might push back."
+      - "It would be opt-in and show once per trip at most. To know if it works, I'd count how often headphones connect within two minutes of a nudge."
+
+  - type: highlighted
+    text: "On a trip + audio playing + phone speaker + volume above 0 = one kind nudge, once per trip."
+
+  - type: subheading
     text: How I made the illustration
 
   - type: media

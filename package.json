@@ -43,5 +43,12 @@
     "prettier": "3.9.6",
     "typescript": "5.9.3",
     "vue-tsc": "3.3.14"
+  },
+  "allowScripts": {
+    "better-sqlite3": true,
+    "esbuild": true,
+    "core-js": false,
+    "unrs-resolver": false,
+    "@posthog/cli": false
   }
 }

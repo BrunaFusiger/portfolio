@@ -10,6 +10,15 @@ export const CASE_STUDIES = [
     coverBg: 'bg-surface-subtle',
   },
   {
+    slug: 'apartment-hunt',
+    title: 'Apartment hunt',
+    description: 'One place to keep track of an apartment search in Switzerland.',
+    tags: 'Tool · Kanban · Maps · Problem framing · B2C',
+    seoDescription: 'Members-only tool that organizes an apartment search in Zurich: search areas by postal code, saved listings, commute times and a tracking board. Product design by Bruna Fusiger.',
+    coverImage: '/media/cases/apartment-hunt/cover.png',
+    coverBg: 'bg-surface-subtle',
+  },
+  {
     slug: 'swiss-job-search',
     title: 'Swiss job search',
     description: 'A job search that explains the Swiss market to people who are new to it.',

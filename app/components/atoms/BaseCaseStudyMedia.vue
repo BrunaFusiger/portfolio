@@ -263,7 +263,7 @@ watch(
 
     <div
       v-else-if="isAutoAspect"
-      :class="['relative w-full min-h-[200px]', roundedClipClass, bareInnerWidthClass].filter(Boolean)"
+      :class="['relative w-full', showMediaPlaceholder && 'min-h-[200px]', roundedClipClass, bareInnerWidthClass].filter(Boolean)"
     >
       <BaseCaseStudyMediaPlaceholder
         v-if="showMediaPlaceholder"

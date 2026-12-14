@@ -2,7 +2,7 @@
 export const GARDEN_ITEMS = [
   {
     slug: 'sbb-headphones',
-    title: 'SBB Headphones Nudge',
+    title: 'SBB Quiet Ride',
     tags: 'Concept · Product Design',
     seoDescription: 'Unsolicited concept for SBB Mobile: one kind, private nudge to use headphones when your phone plays out loud on the train. Product design by Bruna Fusiger, not affiliated with SBB.',
     coverImage: '/media/garden/sbb-headphones/cover.png',

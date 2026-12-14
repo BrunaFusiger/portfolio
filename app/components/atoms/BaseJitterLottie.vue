@@ -45,7 +45,7 @@ function syncPause() {
 async function init() {
   if (!import.meta.client || !hostRef.value || animation) return
 
-  const lottie = (await import('lottie-web')).default
+  const lottie = (await import('lottie-web/build/player/lottie_light')).default
 
   animation = lottie.loadAnimation({
     container: hostRef.value,

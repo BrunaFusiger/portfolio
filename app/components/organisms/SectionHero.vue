@@ -23,7 +23,7 @@ onMounted(() => {
             <span class="block">My handoff</span>
             <span class="block">is a <BaseStruckText text="Figma file" :struck="isStruck" /></span>
             <span class="block whitespace-nowrap">
-              <span class="relative">{{ typed }}<span v-if="isTyping" class="absolute left-full top-[14%] h-[72%] w-1 bg-brand" /></span>
+              <span>{{ typed }}</span><span v-if="isTyping" class="-mr-1 inline-block h-[0.93em] w-1 align-[-0.112em] bg-brand" />
               <span class="invisible motion-reduce:visible">{{ untyped }}</span>
               <span
                 class="inline-block origin-bottom transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:scale-100 motion-reduce:opacity-100 motion-reduce:transition-none"

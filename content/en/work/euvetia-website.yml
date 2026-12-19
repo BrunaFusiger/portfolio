@@ -20,16 +20,16 @@ liveUrl: https://www.euvetia.ch
 scrollytelling:
   - title: Role
     label: Digital product designer
-    image: /media/illustrations/job.png
+    image: /media/illustrations/briefcase.png
   - title: Timeline
     label: "Aug 2025 - Sep 2025"
     image: /media/illustrations/calendar.png
   - title: Team
     label: 1 designer, 1 engineer
-    image: /media/illustrations/team.png
+    image: /media/illustrations/fist-bump.png
   - title: Launch
     label: April 2026
-    image: /media/illustrations/tool.png
+    image: /media/illustrations/hammer.png
 
 sections:
   - type: heading
@@ -186,6 +186,9 @@ sections:
       
   - type: heading
     text: "Core sections and my line of reasoning"
+
+  - type: lottie
+    src: /animations/euvetia-decision-making.json
 
   - type: subheading
     text: "Hero"

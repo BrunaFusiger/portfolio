@@ -20,7 +20,7 @@ liveUrl: https://swissonal.ch
 scrollytelling:
   - title: Role
     label: Designer and developer
-    image: /media/illustrations/job.png
+    image: /media/illustrations/briefcase.png
 
   - title: Timeline
     label: May 2024 – Jul 2024
@@ -28,11 +28,11 @@ scrollytelling:
 
   - title: Team
     label: 1 designer/developer
-    image: /media/illustrations/team.png
+    image: /media/illustrations/fist-bump.png
 
   - title: Tools
     label: Figma, Nuxt 3, TypeScript, UnoCSS, GSAP, Lenis, PostHog, Vercel
-    image: /media/illustrations/tool.png
+    image: /media/illustrations/hammer.png
 
 sections:
   - type: heading

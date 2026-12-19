@@ -12,72 +12,27 @@ const props = defineProps<{
 }>()
 
 const sectionRefs = ref<(HTMLElement | null)[]>([])
-const wrapperRef = ref<HTMLElement | null>(null)
 const stickyImageEl = ref<HTMLElement | null>(null)
 const activeIndex = ref(0)
-const imageTranslateY = ref(0)
 const reducedMotion = useReducedMotion()
 
 let observer: IntersectionObserver | null = null
 let rafScroll = 0
-
-/** Pin scroll distance ≈ wrapper height minus sticky stage height. */
-function updateImageTranslateFromScroll() {
-  const wrapper = wrapperRef.value
-  const imgEl = stickyImageEl.value
-  if (!import.meta.client || !wrapper || !imgEl) return
-
-  const raw = getComputedStyle(document.documentElement).getPropertyValue('--site-header-h').trim()
-  const headerPx = Number.parseFloat(raw) || 0
-  const stageH = window.innerHeight - headerPx
-  const imageH = imgEl.offsetHeight || imgEl.getBoundingClientRect().height
-  if (imageH <= 0) return
-  const maxY = Math.max(0, (stageH - imageH) / 2)
-
-  const wrapperH = wrapper.offsetHeight
-  const pinDistance = Math.max(0, wrapperH - stageH)
-  const top = wrapper.getBoundingClientRect().top
-  const scrolled = Math.max(0, headerPx - top)
-  const progress = pinDistance === 0 ? 0 : Math.min(1, scrolled / pinDistance)
-
-  imageTranslateY.value = progress * maxY
-}
 
 function setSectionRef(el: Element | ComponentPublicInstance | null, i: number) {
   const node = el && '$el' in el ? (el.$el as HTMLElement) : (el as HTMLElement | null)
   sectionRefs.value[i] = node
 }
 
-/**
- * Each beat uses a ~30vh rail; a trailing 30vh buffer keeps the sticky image pinned through the last beat.
- */
-const desktopTrackMinHeight = computed(() => {
-  const n = props.items.length
-  if (n < 1) return undefined
-  const stage = '100dvh - var(--site-header-h, 0px)'
-  if (n === 1) return `calc(${stage})`
-  const totalVh = n * 30 + 30
-  return `calc(max(${stage}, ${totalVh}vh))`
-})
-
-/** Vertical center of the sticky image (tracks translateY while pinned; stable at max offset after unpin). */
-function triggerLineY(): number {
-  if (!import.meta.client) return 0
-  const raw = getComputedStyle(document.documentElement).getPropertyValue('--site-header-h').trim()
-  const headerPx = Number.parseFloat(raw) || 0
-  const el = stickyImageEl.value
-  const ih = el ? el.offsetHeight || el.getBoundingClientRect().height : 0
-  if (ih > 0) return headerPx + imageTranslateY.value + ih / 2
-  return headerPx + (window.innerHeight - headerPx) / 2
-}
-
-/** Closest section center to that trigger line. */
+/** Closest section center to the center of the sticky image. */
 function updateActiveSection() {
   if (!import.meta.client) return
   const els = sectionRefs.value
-  if (!els.length || !els.some(Boolean)) return
+  const image = stickyImageEl.value
+  if (!image || !els.some(Boolean)) return
 
-  const midY = triggerLineY()
+  const imageRect = image.getBoundingClientRect()
+  const midY = imageRect.top + imageRect.height / 2
   let bestIdx = 0
   let bestDist = Number.POSITIVE_INFINITY
 
@@ -98,7 +53,6 @@ function updateActiveSection() {
 function onScrollOrResize() {
   cancelAnimationFrame(rafScroll)
   rafScroll = requestAnimationFrame(() => {
-    updateImageTranslateFromScroll()
     updateActiveSection()
   })
 }
@@ -188,9 +142,7 @@ onBeforeUnmount(() => {
 
   <!-- md+: two columns, sticky image pinned at top while text scrolls -->
   <div
-    ref="wrapperRef"
     class="hidden w-full md:grid md:grid-cols-2 md:items-stretch md:gap-8 lg:gap-10"
-    :style="desktopTrackMinHeight ? { minHeight: desktopTrackMinHeight } : undefined"
   >
     <div class="min-w-0 flex flex-col">
       <section
@@ -220,13 +172,11 @@ onBeforeUnmount(() => {
 
     <div class="relative min-h-0 min-w-0 self-stretch">
       <div
-        class="sticky flex w-full items-start justify-center overflow-hidden md:justify-end"
-        style="top: var(--site-header-h, 0px); height: calc(100dvh - var(--site-header-h, 0px)); max-height: calc(100dvh - var(--site-header-h, 0px))"
+        class="sticky top-[calc(50vh-min(15vh,7rem))] flex h-[min(30vh,14rem)] w-full items-center justify-end"
       >
         <div
           ref="stickyImageEl"
-          class="relative aspect-square w-full max-w-[240px] sm:max-w-[280px] xl:max-w-[348px]"
-          :style="{ transform: `translateY(${imageTranslateY}px)` }"
+          class="relative aspect-square h-full max-h-[140px] xl:max-h-[180px]"
         >
           <NuxtImg
             v-for="(item, i) in items"
@@ -234,9 +184,9 @@ onBeforeUnmount(() => {
             :src="item.image"
             :alt="item.title"
             v-bind="nuxtImgRasterDefaults"
-            width="348"
-            height="348"
-            sizes="240px sm:280px xl:348px"
+            width="180"
+            height="180"
+            sizes="140px xl:180px"
             class="absolute inset-0 size-full object-contain transition-opacity ease-out"
             :class="[
               activeIndex === i ? 'z-10 opacity-100' : 'z-0 opacity-0',

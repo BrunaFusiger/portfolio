@@ -21,7 +21,7 @@ liveUrl: https://euvetia.ch/check-permission?substep=0
 scrollytelling:
   - title: Role
     label: Founding product designer
-    image: /media/illustrations/job.png
+    image: /media/illustrations/briefcase.png
 
   - title: Timeline
     label: Jan 2026 – Feb 2026
@@ -29,11 +29,11 @@ scrollytelling:
 
   - title: Team
     label: 1 designer, 1 engineer
-    image: /media/illustrations/team.png
+    image: /media/illustrations/fist-bump.png
 
   - title: Tools
     label: Figma, FigJam, PostHog
-    image: /media/illustrations/tool.png
+    image: /media/illustrations/hammer.png
 
 sections:
   - type: heading

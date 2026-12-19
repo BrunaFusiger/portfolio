@@ -20,16 +20,16 @@ tags:
 scrollytelling:
   - title: Role
     label: UX/UI designer
-    image: /media/illustrations/job.png
+    image: /media/illustrations/briefcase.png
   - title: Timeline
     label: Jan 2023 - Aug 2023
     image: /media/illustrations/calendar.png
   - title: Team
     label: 1 designer, 2 developers, CEO
-    image: /media/illustrations/team.png
+    image: /media/illustrations/fist-bump.png
   - title: Tools
     label: Figma, Jira
-    image: /media/illustrations/tool.png
+    image: /media/illustrations/hammer.png
 
 sections:
   - type: heading

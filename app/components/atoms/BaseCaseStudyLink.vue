@@ -15,8 +15,8 @@ withDefaults(
 const linkClass =
   'group inline-flex max-w-full items-center gap-3 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-surface-brand focus-visible:ring-offset-2'
 
-const iconPillClass =
-  'inline-flex shrink-0 items-center justify-center gap-1 rounded-full border border-current border-dashed bg-transparent px-2.5 py-1 font-body text-base text-link outline-none transition-opacity group-hover:opacity-85 md:px-2.5 md:py-1'
+const iconClass =
+  'inline-flex shrink-0 items-center justify-center text-link transition-opacity group-hover:opacity-85'
 </script>
 
 <template>
@@ -30,11 +30,11 @@ const iconPillClass =
   >
     <span
       v-if="caption"
-      class="min-w-0 text-left font-body leading-6 text-default transition-colors group-hover:text-brand text-base md:leading-7"
+      class="min-w-0 text-left font-heading leading-6 text-default transition-colors group-hover:text-brand text-base md:leading-7"
       v-text="caption"
     />
-    <span :class="iconPillClass">
-      <BaseArrowOutIcon class="size-3.5 shrink-0 text-current" />
+    <span :class="iconClass">
+      <BaseArrowOutIcon class="size-6" />
     </span>
   </a>
   <NuxtLink
@@ -43,8 +43,8 @@ const iconPillClass =
     :aria-label="label"
     :class="[linkClass, caption ? 'w-full justify-start' : 'mx-auto justify-center']"
   >
-    <span :class="iconPillClass">
-      <BaseArrowOutIcon class="size-3.5 shrink-0 text-current" />
+    <span :class="iconClass">
+      <BaseArrowOutIcon class="size-4.5" />
     </span>
     <span
       v-if="caption"

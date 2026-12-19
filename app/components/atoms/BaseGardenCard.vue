@@ -9,23 +9,15 @@ withDefaults(
     coverAlt: string
     /** Short labels, usually ~3, shown in one line with dot separators. */
     tags?: string[]
-    /** Framed image only; stretches with parent height (e.g. marquee slides). */
-    mediaOnly?: boolean
   }>(),
-  { tags: () => [], mediaOnly: false },
+  { tags: () => [] },
 )
 </script>
 
 <template>
   <NuxtLink
     :to="to"
-    :aria-label="mediaOnly ? title : undefined"
-    :class="[
-      'group w-full no-underline',
-      mediaOnly
-        ? 'flex w-full flex-col'
-        : 'flex flex-col items-start gap-4',
-    ]"
+    class="group flex w-full flex-col items-start gap-4 no-underline"
   >
     <div
       class="relative aspect-[7/8] w-full overflow-hidden rounded-2xl border-[6px] border-white bg-white shadow-[3px_4px_20px_0px_rgba(0,0,0,0.25)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:scale-[1.02] motion-reduce:group-hover:scale-100 md:border-8"
@@ -44,7 +36,7 @@ withDefaults(
       </div>
     </div>
 
-    <div v-if="!mediaOnly" class="flex min-w-0 w-full flex-col gap-1.5">
+    <div class="flex min-w-0 w-full flex-col gap-1.5">
       <h3
         class="wind-lift-root font-heading font-semibold text-default w-full text-lg leading-6 md:text-xl md:leading-7"
       >

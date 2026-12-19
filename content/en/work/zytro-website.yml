@@ -18,16 +18,16 @@ tags:
 scrollytelling:
   - title: Role
     label: UX/UI designer
-    image: /media/illustrations/job.png
+    image: /media/illustrations/briefcase.png
   - title: Timeline
     label: 2024
     image: /media/illustrations/calendar.png
   - title: Team
     label: 1 designer, 2 developers, CEO, 2 salespeople
-    image: /media/illustrations/team.png
+    image: /media/illustrations/fist-bump.png
   - title: Tools
     label: Figma
-    image: /media/illustrations/tool.png
+    image: /media/illustrations/hammer.png
 
 sections:
   - type: heading

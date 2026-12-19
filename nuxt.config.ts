@@ -55,7 +55,6 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxtjs/sitemap',
     '@nuxt/content',
-    '@posthog/nuxt',
     'pintell/nuxt',
   ],
 
@@ -68,15 +67,15 @@ export default defineNuxtConfig({
     sources: ['/api/__sitemap__/urls'],
   },
 
-  posthogConfig: {
-    publicKey: process.env.NUXT_PUBLIC_POSTHOG_KEY ?? '',
-    host: process.env.NUXT_PUBLIC_POSTHOG_HOST ?? 'https://eu.i.posthog.com',
-    clientConfig: {
-      api_host: '/biruleibe',
-      ui_host: process.env.NUXT_PUBLIC_POSTHOG_UI_HOST ?? 'https://eu.posthog.com',
+  runtimeConfig: {
+    public: {
+      posthog: {
+        publicKey: process.env.NUXT_PUBLIC_POSTHOG_KEY ?? '',
+        host: process.env.NUXT_PUBLIC_POSTHOG_HOST ?? 'https://eu.i.posthog.com',
+        uiHost: process.env.NUXT_PUBLIC_POSTHOG_UI_HOST ?? 'https://eu.posthog.com',
+      },
     },
   },
-      
 
   fonts: {
     defaults: {

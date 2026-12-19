@@ -15,18 +15,19 @@ type Flight = { kill: () => void }
 
 const MAP_TEXTURE_LOAD_FRAMES = 30
 
-function buildMarker(stop: TrajectoryStop, isActive: boolean): Marker {
+function buildMarker(stop: TrajectoryStop): Marker {
   return {
     location: [stop.location[0], stop.location[1]],
-    size: isActive ? GLOBE_MARKER.activeSize : GLOBE_MARKER.idleSize,
-    color: [...(isActive ? GLOBE_MARKER.activeColor : GLOBE_MARKER.idleColor)],
+    size: GLOBE_MARKER.size,
+    color: [...GLOBE_MARKER.color],
   }
 }
 
-function buildMarkers(stops: readonly TrajectoryStop[], activeIndex: number): Marker[] {
-  const idle = stops.filter((_, index) => index !== activeIndex).map(stop => buildMarker(stop, false))
+function buildIdleMarkers(stops: readonly TrajectoryStop[], activeIndex: number): Marker[] {
   const active = stops[activeIndex]
-  return active ? [...idle, buildMarker(active, true)] : idle
+  return stops
+    .filter(stop => !active || angularDistance(stop.location, active.location) > GLOBE_MARKER.boatClearanceRadians)
+    .map(buildMarker)
 }
 
 function viewOf(stop: TrajectoryStop): GlobeView {
@@ -94,7 +95,7 @@ export function useTrajectoryGlobe(
       height: size,
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, maxPixelRatio),
       mapSamples: isPhone ? GLOBE_MAP_SAMPLES.phone : GLOBE_MAP_SAMPLES.desktop,
-      markers: buildMarkers(stops(), activeIndex.value),
+      markers: buildIdleMarkers(stops(), activeIndex.value),
     })
     resizeObserver = new ResizeObserver(resize)
     resizeObserver.observe(target)
@@ -106,7 +107,7 @@ export function useTrajectoryGlobe(
     const previousStop = stops()[fromIndex]
     if (!stop) return
     hasEnteredView.value = true
-    globe?.update({ markers: buildMarkers(stops(), index) })
+    globe?.update({ markers: buildIdleMarkers(stops(), index) })
 
     const target = viewOf(stop)
     const destination: GlobeView = { ...target, phi: nearestEquivalentAngle(view.value.phi, target.phi) }

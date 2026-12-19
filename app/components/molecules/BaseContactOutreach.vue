@@ -11,21 +11,21 @@ async function onCopy() {
 <template>
   <div class="flex w-full min-w-0 flex-col gap-4">
     <div class="flex w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-2">
-      <span class="font-body text-sm text-default leading-6 break-all md:text-base md:leading-7">
+      <span class="font-heading text-sm text-default leading-6 break-all md:text-base md:leading-7">
         {{ CONTACT_EMAIL }}
       </span>
       <button
         type="button"
-        class="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-current border-dashed bg-transparent px-2.5 py-1 font-body text-sm text-link outline-none transition-opacity hover:opacity-85 appearance-none md:px-2.5 md:py-1 md:text-sm"
+        class="inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border-0 bg-transparent px-1 font-heading text-sm text-link outline-none transition-opacity hover:opacity-85 appearance-none focus-visible:ring-2 focus-visible:ring-surface-brand focus-visible:ring-offset-2"
         aria-label="Copy email address"
         @click="onCopy"
       >
         <template v-if="copied">
-          <span class="i-hugeicons-tick-02 size-3.5 shrink-0" aria-hidden="true" />
+          <BaseDrawnIcon name="smiley" class="size-6" />
           <span>Copied!</span>
         </template>
         <template v-else>
-          <span class="i-hugeicons-copy-01 size-3.5 shrink-0" aria-hidden="true" />
+          <BaseDrawnIcon name="copy" class="size-6" />
           <span>Copy</span>
         </template>
       </button>

@@ -13,21 +13,16 @@ defineProps<{
 
 const isOpen = ref(false)
 const showDialog = ref(false)
-const iconTriggerRef = ref<ComponentPublicInstance | null>(null)
+const iconTriggerRef = ref<HTMLElement | null>(null)
 
-function iconDiskEl(): HTMLElement | null {
-  const v = iconTriggerRef.value
-  if (!v) return null
-  const el = v.$el
-  return el instanceof HTMLElement ? el : null
-}
 const dialogPlacement = ref<Record<string, string>>({})
+const dialogSide = ref<'above' | 'below'>('below')
 
 let closeTimer: ReturnType<typeof setTimeout> | null = null
 let layoutListenersBound = false
 
 const DIALOG_W = 444
-const DIALOG_H = 377
+const DIALOG_H = 333
 const VIEW_MARGIN = 16
 const ICON_GAP = 20
 const ICON_CLEARANCE = 12
@@ -65,7 +60,7 @@ function rectsOverlap(
 function layoutDialog() {
   if (!import.meta.client || !showDialog.value) return
 
-  const el = iconDiskEl()
+  const el = iconTriggerRef.value
   if (!el) return
 
   const r = el.getBoundingClientRect()
@@ -138,6 +133,7 @@ function layoutDialog() {
     }
   }
 
+  dialogSide.value = top < r.top ? 'above' : 'below'
   dialogPlacement.value = {
     top: `${Math.round(top)}px`,
     left: `${Math.round(left)}px`,
@@ -151,14 +147,6 @@ function onIconEnter() {
 }
 
 function onIconLeave() {
-  scheduleClose()
-}
-
-function onDialogEnter() {
-  clearCloseTimer()
-}
-
-function onDialogLeave() {
   scheduleClose()
 }
 
@@ -208,13 +196,12 @@ onUnmounted(() => {
     <div class="flex w-full flex-col items-start gap-2">
       <div class="flex w-full items-center gap-2">
         <div
-          class="group/icon pulsing-icon flex size-9 shrink-0 items-center justify-center"
+          ref="iconTriggerRef"
+          class="flex size-6 shrink-0 items-center justify-center"
           @mouseenter="onIconEnter"
           @mouseleave="onIconLeave"
         >
-          <BaseIconDisk ref="iconTriggerRef" interaction="group">
-            <slot name="icon" />
-          </BaseIconDisk>
+          <slot name="icon" />
         </div>
         <p class="flex-1 font-heading text-base font-semibold leading-6 text-default" v-text="title" />
       </div>
@@ -228,17 +215,13 @@ onUnmounted(() => {
           class="pointer-events-none fixed inset-0 z-[100]"
         >
           <div
-            class="pointer-events-auto fixed z-[101]"
+            class="fixed z-[101]"
             :style="dialogPlacement"
           >
             <LazyBaseSkillDialog
               :image="image"
               :image-alt="imageAlt"
-              :to="to"
-              :link-label="linkLabel"
-              class="!relative !w-full max-w-none"
-              @dialog-enter="onDialogEnter"
-              @dialog-leave="onDialogLeave"
+              :side="dialogSide"
             />
           </div>
         </div>
@@ -257,9 +240,7 @@ onUnmounted(() => {
       :class="isOpen ? 'gap-8' : 'gap-0'"
     >
       <div class="flex w-full items-center gap-2">
-        <BaseIconDisk interaction="static">
-          <slot name="icon" />
-        </BaseIconDisk>
+        <slot name="icon" />
         <p
           class="min-h-0 min-w-0 flex-1 text-left font-heading text-base font-semibold leading-6 text-default"
           v-text="title"

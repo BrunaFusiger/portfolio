@@ -17,7 +17,7 @@ tags:
 scrollytelling:
   - title: Role
     label: UX/UI designer
-    image: /media/illustrations/job.png
+    image: /media/illustrations/briefcase.png
     
   - title: Timeline
     label: 2024
@@ -25,11 +25,11 @@ scrollytelling:
 
   - title: Team
     label: 1 designer, 2 developers, CEO
-    image: /media/illustrations/team.png
+    image: /media/illustrations/fist-bump.png
     
   - title: Tools
     label: Figma, Jira, Excalidraw
-    image: /media/illustrations/tool.png
+    image: /media/illustrations/hammer.png
 
 sections:
   - type: heading

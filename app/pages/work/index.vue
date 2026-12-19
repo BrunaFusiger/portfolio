@@ -14,10 +14,6 @@ useHead({
   ],
 })
 
-definePageMeta({
-  paperBackground: true,
-})
-
 const featured = CASE_STUDIES[0]
 const gridCards = CASE_STUDIES.slice(1)
 
@@ -65,7 +61,7 @@ function bumpMountainDecor() {
             />
 
             <div
-              class="group relative hidden w-[160px] shrink-0 overflow-hidden rounded-[32px] border border-surface-subtle bg-background-default transition-colors duration-300 motion-reduce:transition-none hover:bg-surface-subtle md:block"
+              class="group relative hidden w-[160px] shrink-0 overflow-hidden rounded-[32px] border border-surface-subtle bg-background-default transition-colors duration-300 motion-reduce:transition-none hover:bg-surface-subtle lg:block"
               @mouseenter="bumpMountainDecor"
             >
               <HeroMountainSvg

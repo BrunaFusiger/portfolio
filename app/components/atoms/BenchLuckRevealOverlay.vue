@@ -5,16 +5,16 @@ const props = withDefaults(
     /** Total CSS timeline (fade timings tuned to this). */
     durationMs?: number
   }>(),
-  { durationMs: 1400 },
+  { durationMs: 1900 },
 )
 
 const reducedMotion = useReducedMotion()
+const { transform: chocolateTransform } = useChocolateHop()
 
 const luckStyle = computed(() => {
   const total = props.durationMs
   return {
     '--bench-luck-total': `${total}ms`,
-    '--bench-luck-icon': `${Math.round(total * 0.88)}ms`,
   } as Record<string, string>
 })
 
@@ -55,15 +55,14 @@ onBeforeUnmount(() => {
         :class="reducedMotion ? 'bench-luck-curtain--rm' : 'bench-luck-curtain--motion'"
         aria-hidden="true"
       />
-      <div class="relative flex h-full w-full items-center justify-center">
+      <div
+        class="relative flex h-full w-full items-center justify-center"
+        :class="!reducedMotion && 'bench-luck-curtain--motion'"
+      >
         <p class="sr-only" aria-live="polite">
           Opening your surprise…
         </p>
-        <span
-          class="bench-luck-icon i-hugeicons-cinnamon-roll size-16 shrink-0 text-white md:size-20"
-          :class="reducedMotion ? '' : 'bench-luck-icon--motion'"
-          aria-hidden="true"
-        />
+        <BaseChocolateBox class="w-64 shrink-0 md:w-96" :chocolate-transform="chocolateTransform" />
       </div>
     </div>
   </Teleport>
@@ -84,19 +83,8 @@ onBeforeUnmount(() => {
   animation: bench-luck-screen var(--bench-luck-total) linear forwards;
 }
 
-.bench-luck-icon--motion {
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  will-change: transform;
-  animation: bench-luck-candy var(--bench-luck-icon) cubic-bezier(0.45, 0.05, 0.55, 0.95) 100ms both;
-}
-
 .bench-luck-curtain--rm {
   opacity: 1;
-}
-
-.bench-luck-curtain--rm,
-.bench-luck-curtain--rm ~ .relative .bench-luck-icon {
   animation: none;
 }
 
@@ -122,39 +110,12 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Candy: single continuous arc — fewer stops so motion reads as one smooth path (all transform). */
-@keyframes bench-luck-candy {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-  28% {
-    transform: translate3d(0.15%, -36%, 0) rotate(0.7deg) scale(1.05);
-  }
-  50% {
-    transform: translate3d(-0.08%, -40%, 0) rotate(-0.35deg) scale(1.055);
-  }
-  72% {
-    transform: translate3d(0.05%, -16%, 0) rotate(0.15deg) scale(1.02);
-  }
-  88% {
-    transform: translate3d(0, -2%, 0) rotate(0deg) scale(1.004);
-  }
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .bench-luck-curtain--motion {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     opacity: 1;
     transform: none !important;
-  }
-
-  .bench-luck-icon--motion {
-    animation: none !important;
-    will-change: auto;
   }
 }
 </style>

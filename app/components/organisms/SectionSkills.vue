@@ -16,8 +16,6 @@ import { SKILLS } from '~/constants/skills-data'
         >
       <BaseSectionTitle class="max-w-[736px]" title="You can count on me to..." />
 
-      <BaseIconMarquee />
-
       <div
         class="w-full max-w-[736px] grid grid-cols-1 gap-y-0 gap-x-8 md:grid-cols-2 md:gap-y-12"
       >
@@ -33,7 +31,7 @@ import { SKILLS } from '~/constants/skills-data'
           link-label="Read the full case study"
         >
           <template #icon>
-            <BaseSkillIcon :name="skill.icon" />
+            <BaseDrawnIcon :name="skill.icon" class="size-6 text-brand" />
           </template>
         </BaseSkillItem>
       </div>
@@ -41,13 +39,13 @@ import { SKILLS } from '~/constants/skills-data'
       </div>
 
       <span
-        class="pointer-events-none absolute hidden md:block -top-10 z-20 w-[min(32vw,9.5rem)] origin-top-right rotate-10 -right-16"
+        class="pointer-events-none absolute hidden md:block -top-10 z-20 w-[min(32vw,9.5rem)] origin-top-right rotate-10 -right-3 xl:-right-16"
         aria-hidden="true"
       >
         <BaseTape alt="" sizes="152px" />
       </span>
       <span
-        class="pointer-events-none absolute -bottom-14 -left-20  z-20 w-[min(36vw,10.5rem)] origin-bottom-left rotate-10 max-md:hidden"
+        class="pointer-events-none absolute -bottom-14 -left-3 xl:-left-20 z-20 w-[min(36vw,10.5rem)] origin-bottom-left rotate-10 max-md:hidden"
         aria-hidden="true"
       >
         <BaseTape alt="" sizes="168px" />

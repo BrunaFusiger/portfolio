@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-  paperBackground: true,
-})
-
 useHead({
   title: 'Bruna Fusiger',
   titleTemplate: '%s',
@@ -17,11 +13,10 @@ useHead({
 
 <template>
   <div>
-    <OrigamiIntro />
     <SectionHero />
-    <LazySectionWork />
+    <SectionWork />
     <LazySectionSkills />
-    <LazySectionAbout />
+    <SectionAbout />
     <LazySectionContact />
     <LazySectionGarden />
   </div>

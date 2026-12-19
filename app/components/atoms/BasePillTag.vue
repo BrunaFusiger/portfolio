@@ -1,4 +1,6 @@
 <script setup lang="ts">
+defineProps<{ plain?: boolean }>()
+
 defineSlots<{
   default(): unknown
   icon?(): unknown
@@ -7,7 +9,8 @@ defineSlots<{
 
 <template>
   <span
-    class="inline-flex items-center gap-1.5 rounded-full bg-surface-subtle px-3 py-1 font-body text-sm text-muted leading-6 whitespace-nowrap md:text-base"
+    class="inline-flex items-center text-sm text-muted leading-6 whitespace-nowrap md:text-base"
+    :class="plain ? 'gap-2 font-heading' : 'gap-1.5 rounded-full font-body bg-surface-subtle px-3 py-1'"
   >
     <span
       v-if="$slots.icon"

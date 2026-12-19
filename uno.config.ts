@@ -103,6 +103,13 @@ export default defineConfig({
   preflights: [
     {
       getCSS: () => `
+        * {
+          --un-ring-offset-color: var(--color-surface-background);
+        }
+      `,
+    },
+    {
+      getCSS: () => `
         :root {
           --neutral-100: #F5F5F5;
           --neutral-200: #D0D0D0;
@@ -257,49 +264,6 @@ export default defineConfig({
           }
         }
 
-        .marquee-scroll-up {
-          animation: marquee-up 20s linear infinite;
-        }
-
-        .marquee-scroll-down {
-          animation: marquee-down 20s linear infinite;
-        }
-
-        @keyframes marquee-up {
-          0% { transform: translateY(0); }
-          100% { transform: translateY(-50%); }
-        }
-
-        @keyframes marquee-down {
-          0% { transform: translateY(-50%); }
-          100% { transform: translateY(0); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .marquee-scroll-up,
-          .marquee-scroll-down {
-            animation: none !important;
-          }
-        }
-
-        @keyframes icon-nudge {
-          0%, 8%, 100% { transform: rotate(0deg); }
-          2% { transform: rotate(-12deg); }
-          4% { transform: rotate(10deg); }
-          6% { transform: rotate(-6deg); }
-        }
-
-        .pulsing-icon {
-          transform-origin: center center;
-          animation: icon-nudge 4s ease-in-out infinite;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .pulsing-icon {
-            animation: none !important;
-          }
-        }
-
         @keyframes media-placeholder-pulse {
           0%,
           100% {
@@ -414,7 +378,7 @@ export default defineConfig({
       'relative w-full aspect-[144/188] overflow-hidden bg-surface-brand rounded-b-2 px-2 pt-4 pb-3 md:pb-2',
     'contact-door-icon': 'text-white',
     'contact-door-label':
-      'font-body text-base md:text-2xl leading-6 md:leading-7 text-muted',
+      'font-heading text-xs md:text-sm leading-5 text-muted',
     'contact-door-label-icon': 'text-muted',
   },
 })

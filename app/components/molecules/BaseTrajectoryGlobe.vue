@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import type { TrajectoryStop } from '~/types/trajectory'
 
-const props = defineProps<{
-  stops: readonly TrajectoryStop[]
-}>()
+const props = defineProps<{ stops: readonly TrajectoryStop[] }>()
 
 const MIN_FACING_TO_SHOW = 0.2
 
@@ -62,11 +60,12 @@ type ArrowControl = {
   disabled: boolean
   go: () => void
   edgeClass: string
+  orderClass: string
 }
 
 const arrows = computed<ArrowControl[]>(() => [
-  { direction: 'left', label: 'Previous place', disabled: isFirst.value, go: previous, edgeClass: 'left-0' },
-  { direction: 'right', label: 'Next place', disabled: isLast.value, go: next, edgeClass: 'right-0' },
+  { direction: 'left', label: 'Previous place', disabled: isFirst.value, go: previous, edgeClass: 'left-0', orderClass: 'order-1' },
+  { direction: 'right', label: 'Next place', disabled: isLast.value, go: next, edgeClass: 'right-0', orderClass: 'order-3' },
 ])
 
 let swipeStart: { x: number, y: number } | null = null
@@ -118,11 +117,13 @@ function next() {
       @pointerup="onSwipeEnd"
       @pointercancel="onSwipeCancel"
     >
-      <canvas
-        ref="canvas"
-        class="block size-full [mask-image:radial-gradient(circle_at_center,black_52%,transparent_71%)]"
+      <div
+        class="relative isolate size-full bg-white opacity-70 [mask-image:radial-gradient(circle_at_center,black_52%,transparent_71%)]"
         aria-hidden="true"
-      />
+      >
+        <canvas ref="canvas" class="block size-full" />
+        <div class="absolute inset-0 bg-red-500 mix-blend-screen" />
+      </div>
 
       <div
         v-for="(stop, stopIndex) in stops"
@@ -144,50 +145,53 @@ function next() {
           <BaseGlobePhoto
             :src="photo.src"
             :alt="photo.alt"
-            :caption="String(photo.year)"
             :tooltip="photo.tooltip"
           />
         </div>
+
+        <NuxtImg
+          src="/media/icons/pin.webp"
+          alt=""
+          width="28"
+          height="28"
+          class="pointer-events-none absolute left-0 top-0 size-7 max-w-none -translate-1/2 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none"
+          :class="isStopShown(stopIndex) ? 'scale-100 opacity-100' : 'scale-0 opacity-0'"
+        />
+        <p
+          class="pointer-events-none absolute left-0 top-5 m-0 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-2 font-heading text-xs leading-4 text-muted transition-opacity duration-200 ease-out motion-reduce:transition-none"
+          :class="isStopShown(stopIndex) ? 'opacity-100' : 'opacity-0'"
+          aria-hidden="true"
+          v-text="stop.place"
+        />
       </div>
 
-      <BaseIconDisk
+      <BaseGlobeArrow
         v-for="arrow in arrows"
         :key="`edge-${arrow.direction}`"
-        as="button"
-        size="lg"
-        interaction="button"
-        variant="fab"
         class="absolute top-1/2 z-20 -translate-y-1/2 md:hidden"
-        :class="[arrow.edgeClass, arrow.disabled && 'pointer-events-none opacity-35']"
-        :aria-disabled="arrow.disabled"
-        :aria-label="arrow.label"
+        :class="arrow.edgeClass"
+        :direction="arrow.direction"
+        :label="arrow.label"
+        :disabled="arrow.disabled"
         @click="arrow.go"
-      >
-        <BaseChevronIcon :direction="arrow.direction" />
-      </BaseIconDisk>
+      />
     </div>
 
-    <div class="flex w-full max-w-[560px] flex-col gap-4">
-      <div class="hidden items-center justify-between md:flex">
-        <BaseIconDisk
+    <div class="flex w-full max-w-[560px] items-start gap-6">
+      <div class="hidden md:contents">
+        <BaseGlobeArrow
           v-for="arrow in arrows"
           :key="arrow.direction"
-          as="button"
-          size="lg"
-          interaction="button"
-          variant="fab"
-          :class="arrow.disabled && 'pointer-events-none opacity-35'"
-          :aria-disabled="arrow.disabled"
-          :aria-label="arrow.label"
+          :class="arrow.orderClass"
+          :direction="arrow.direction"
+          :label="arrow.label"
+          :disabled="arrow.disabled"
           @click="arrow.go"
-        >
-          <BaseChevronIcon :direction="arrow.direction" />
-        </BaseIconDisk>
+        />
       </div>
 
-      <div v-if="activeStop" aria-live="polite" class="flex flex-col gap-2">
-        <p class="m-0 flex items-center gap-2 font-heading text-base font-semibold text-default">
-          <span class="size-2 shrink-0 rounded-full bg-red-500" aria-hidden="true" />
+      <div v-if="activeStop" aria-live="polite" class="order-2 flex flex-1 flex-col gap-2 md:pt-2">
+        <p class="sr-only">
           {{ activeStop.place }}
         </p>
         <p class="m-0 font-body text-base leading-7 text-default">

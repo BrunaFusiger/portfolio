@@ -12,7 +12,6 @@ useHead({
 
 definePageMeta({
   hideFooter: true,
-  paperBackground: true,
 })
 </script>
 
@@ -25,22 +24,22 @@ definePageMeta({
             <template #description>Whether it's a job opportunity, a project, or just a good conversation about design and code. I'm here.</template>
           </BaseSectionTitle>
 
-          <div class="flex flex-wrap gap-2">
-            <BasePillTag>
+          <div class="flex flex-wrap gap-x-8 gap-y-3">
+            <BasePillTag plain>
               <template #icon>
-                <span class="i-hugeicons-location-01 size-4" />
+                <BaseDrawnIcon name="location" class="size-6 text-brand" />
               </template>
               Based in Zurich, Switzerland
             </BasePillTag>
-            <BasePillTag>
+            <BasePillTag plain>
               <template #icon>
-                <span class="i-hugeicons-passport size-4" />
+                <BaseDrawnIcon name="person" class="size-6 text-brand" />
               </template>
               Permit B · Authorized to work
             </BasePillTag>
-            <BasePillTag>
+            <BasePillTag plain>
               <template #icon>
-                <span class="i-hugeicons-briefcase-01 size-4" />
+                <BaseDrawnIcon name="briefcase" class="size-6 text-brand" />
               </template>
               Available for work
             </BasePillTag>

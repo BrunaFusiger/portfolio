@@ -21,10 +21,9 @@ export const GLOBE_MAP_SAMPLES = { phone: 10000, desktop: 18000 } as const
 export const GLOBE_MAX_PIXEL_RATIO = { phone: 1.5, desktop: 2 } as const
 
 export const GLOBE_MARKER = {
-  activeSize: 0.025,
-  idleSize: 0.015,
-  activeColor: BRAND_RED,
-  idleColor: GREY,
+  size: 0.015,
+  color: GREY,
+  boatClearanceRadians: 0.05,
 } as const
 
 export const GLOBE_FLIGHT = {

@@ -11,13 +11,13 @@
         "@nuxt/fonts": "0.14.0",
         "@nuxt/image": "2.1.0",
         "@nuxtjs/sitemap": "8.5.0",
-        "@posthog/nuxt": "1.7.85",
         "@unocss/nuxt": "66.8.1",
         "better-sqlite3": "12.11.1",
         "cobe": "2.0.1",
         "gsap": "3.15.0",
         "lottie-web": "5.13.0",
         "nuxt": "4.5.2",
+        "posthog-js": "1.418.10",
         "swiper": "12.2.0",
         "unocss": "66.8.1",
         "vue": "3.5.41",
@@ -395,13 +395,7 @@
 
     "@posthog/browser-common": ["@posthog/browser-common@0.5.0", "", { "dependencies": { "@posthog/core": "^1.47.0", "@posthog/types": "^1.402.2" } }, "sha512-8DaxVZS1bQPbA514RePurLNbYjei3P4jhnC206DwVv5XThmZM3QdlsXenI2ujE3pLbgQ79hYn9o1Kda8I3WK/Q=="],
 
-    "@posthog/cli": ["@posthog/cli@0.13.3", "", { "dependencies": { "detect-libc": "^2.1.2" }, "bin": { "posthog-cli": "run-posthog-cli.js" } }, "sha512-gTY2SJthey44imGc8waB3LGdQPT0ugLP9HdnBJpL0HyTYIjYtm7xiF6D3Ajs6KdCBsSRi9Xv60ugsGS+h4d3JQ=="],
-
     "@posthog/core": ["@posthog/core@1.48.8", "", { "dependencies": { "@posthog/types": "^1.405.1" } }, "sha512-LAOBOjMQrQmgcbZxnubl74l2GQd5OWqxCJJ8mzcWdZRWbfO6Y/A6E3fqWjDtm68hY4LxC/bbopG60cxZW8cfWw=="],
-
-    "@posthog/nuxt": ["@posthog/nuxt@1.7.85", "", { "dependencies": { "@nuxt/kit": ">=3.7.0", "@posthog/cli": "~0.13.0", "@posthog/core": "^1.48.6", "@posthog/plugin-utils": "^1.2.0", "posthog-js": "^1.418.6", "posthog-node": "^5.49.2" } }, "sha512-+H7lzj9TMj54AphTtNIxWM/Yq24IGGMEf0Kg+LgjJvvqSrOuvwE8PyyGUInS/E0+oMTczZYTi+VozJCSmX9zLw=="],
-
-    "@posthog/plugin-utils": ["@posthog/plugin-utils@1.2.0", "", { "dependencies": { "cross-spawn": "^7.0.6" } }, "sha512-SXG2oVxPnliYKmixyIYqPv1CA4UYPZy9fQL5H+mvN/OQpKioRTawp8I2ofQmf6SfiYpnf+KAzLiRUlK7S3rOCw=="],
 
     "@posthog/types": ["@posthog/types@1.405.1", "", {}, "sha512-JvaR4ChUKUk7qSTG58vKN2Br6es9riFF5mvlu7YGcwbB476vfyTO0o/TBh+zE88QhsfxnE5Tr/jKxI+e1v3Q5A=="],
 
@@ -1880,8 +1874,6 @@
     "postcss-value-parser": ["postcss-value-parser@4.2.0", "", {}, "sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ=="],
 
     "posthog-js": ["posthog-js@1.418.10", "", { "dependencies": { "@posthog/browser-common": "^0.5.0", "@posthog/core": "^1.48.8", "@posthog/types": "^1.405.1", "core-js": "^3.49.0", "dompurify": "^3.4.13", "fflate": "^0.4.8", "preact": "^10.29.3", "query-selector-shadow-dom": "^1.0.1", "web-vitals": "^5.3.0", "web-vitals-soft-navs": "npm:web-vitals@6.0.0" } }, "sha512-XMvmmnuFoesSPjFo+wvzXkvuzYqIho8CVqxugG1Wt768offFARYNZDd1/xWfm9vk/pJTJ4RhUEHRzLpggmGx9Q=="],
-
-    "posthog-node": ["posthog-node@5.50.0", "", { "dependencies": { "@posthog/core": "^1.48.8" }, "peerDependencies": { "rxjs": "^7.0.0" }, "optionalPeers": ["rxjs"] }, "sha512-7trcTN4EcPBiYAI1nnD1rk+VB+OcjgN0Mdnp7kOK09PTCSW0LCAUVAYj3FD7u8Ne5zYCnW/ESv6k3VU7sOsL5w=="],
 
     "powershell-utils": ["powershell-utils@0.2.0", "", {}, "sha512-ZlsFlG7MtSFCoc5xreOvBAozCJ6Pf06opgJjh9ONEv418xpZSAzNjstD36C6+JwOnfSqOW/9uDkqKjezTdxZhw=="],
 

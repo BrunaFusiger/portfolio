@@ -5,15 +5,20 @@ import type { GsapTimeline } from '~/composables/useGsap'
 
 const { loadGsap } = useGsap()
 const { copied: emailCopied, copy } = useClipboardCopy()
+const reducedMotion = useReducedMotion()
 
-const props = defineProps<{ open: boolean }>()
+defineProps<{ open: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 
 const menuRef = ref<HTMLDivElement | null>(null)
 const contentRefs = ref<(HTMLElement | null)[]>([])
 const checkRef = ref<HTMLSpanElement | null>(null)
 
+const closeButtonRef = ref<HTMLButtonElement | null>(null)
+const isRevealed = ref(false)
+
 let menuTl: GsapTimeline | null = null
+let previouslyFocused: HTMLElement | null = null
 
 function setContentRef(i: number) {
   return (el: Element | ComponentPublicInstance | null) => {
@@ -22,10 +27,12 @@ function setContentRef(i: number) {
 }
 
 async function playOpen() {
-  await nextTick()
-  if (!menuRef.value) return
+  if (reducedMotion.value) {
+    isRevealed.value = true
+    return
+  }
   const { gsap } = await loadGsap()
-  document.body.style.overflow = 'hidden'
+  if (!menuRef.value) return
 
   const groups = contentRefs.value.filter(Boolean) as HTMLElement[]
 
@@ -45,10 +52,15 @@ async function playOpen() {
     { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power3.out' },
     0.15,
   )
+  isRevealed.value = true
 }
 
 async function playClose() {
   if (!menuRef.value) return
+  if (reducedMotion.value) {
+    closeForNavigation()
+    return
+  }
   const { gsap } = await loadGsap()
   menuTl?.kill()
 
@@ -85,12 +97,31 @@ function closeForNavigation() {
   emit('close')
 }
 
-watch(
-  () => props.open,
-  (val) => {
-    if (val) void playOpen()
-  },
-)
+function focusableElements() {
+  return [...(menuRef.value?.querySelectorAll<HTMLElement>('a[href], button') ?? [])]
+}
+
+function keepFocusInside(event: KeyboardEvent) {
+  const elements = focusableElements()
+  const first = elements[0]
+  const last = elements.at(-1)
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last?.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first?.focus()
+  }
+}
+
+onMounted(() => {
+  previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  document.body.style.overflow = 'hidden'
+  closeButtonRef.value?.focus({ preventScroll: true })
+  playOpen().catch(() => {
+    isRevealed.value = true
+  })
+})
 
 async function copyEmail() {
   await copy(CONTACT_EMAIL)
@@ -107,6 +138,7 @@ async function copyEmail() {
 onBeforeUnmount(() => {
   menuTl?.kill()
   document.body.style.overflow = ''
+  previouslyFocused?.focus({ preventScroll: true })
 })
 </script>
 
@@ -115,7 +147,13 @@ onBeforeUnmount(() => {
     <div
       v-if="open"
       ref="menuRef"
-      class="theme-inverse fixed inset-0 z-[100] bg-neutral-900 flex flex-col min-h-0 h-[100dvh] max-h-[100dvh] overflow-y-auto overscroll-y-contain pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] pt-[env(safe-area-inset-top,0px)] pb-[max(1.5rem,calc(env(safe-area-inset-bottom)+1.25rem))] xl:pl-[max(2.5rem,env(safe-area-inset-left))] xl:pr-[max(2.5rem,env(safe-area-inset-right))]"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+      :class="isRevealed ? '' : 'opacity-0'"
+      class="fixed inset-0 z-[100] bg-surface-background font-heading flex flex-col min-h-0 h-[100dvh] max-h-[100dvh] overflow-y-auto overscroll-y-contain pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] pt-[env(safe-area-inset-top,0px)] pb-[max(1.5rem,calc(env(safe-area-inset-bottom)+1.25rem))] xl:pl-[max(2.5rem,env(safe-area-inset-left))] xl:pr-[max(2.5rem,env(safe-area-inset-right))]"
+      @keydown.esc="playClose()"
+      @keydown.tab="keepFocusInside"
     >
       <div
         class="flex flex-col flex-1 min-h-0 justify-between gap-[clamp(0.5rem,2.5dvh,1.5rem)] pb-6"
@@ -127,12 +165,13 @@ onBeforeUnmount(() => {
           </NuxtLink>
 
           <button
+            ref="closeButtonRef"
             type="button"
-            class="w-10 h-8 flex items-center justify-center cursor-pointer border-0 bg-transparent outline-none appearance-none p-0 overflow-hidden"
+            class="w-10 h-8 rounded-sm focus-visible:ring-2 focus-visible:ring-red-500 flex items-center justify-center cursor-pointer border-0 bg-transparent outline-none appearance-none p-0 overflow-hidden"
             aria-label="Close menu"
             @click="playClose()"
           >
-            <span class="i-hugeicons-multiplication-sign size-8 text-white" aria-hidden="true" />
+            <span class="i-hugeicons-multiplication-sign size-8 text-default" aria-hidden="true" />
           </button>
         </div>
 
@@ -145,10 +184,11 @@ onBeforeUnmount(() => {
             v-for="item in PRIMARY_NAV_ITEMS"
             :key="item.key"
             :to="item.to"
-            class="font-heading font-extrabold text-[40px] leading-[48px] text-white hover:opacity-70 transition-opacity no-underline"
+            class="inline-flex items-center gap-4 rounded-sm font-heading font-extrabold text-[40px] leading-[48px] text-default hover:opacity-70 transition-opacity no-underline focus-visible:outline-2 focus-visible:outline-offset-3"
             @click="closeForNavigation()"
           >
             {{ item.label }}
+            <BaseDrawnIcon :name="item.icon" class="size-14 text-brand" />
           </NuxtLink>
         </div>
 
@@ -156,37 +196,24 @@ onBeforeUnmount(() => {
         <div :ref="setContentRef(1)" class="flex shrink-0 items-center justify-between gap-2">
           <button
             type="button"
-            class="inline-flex min-h-[1.5em] max-w-full items-center justify-start overflow-hidden font-body text-neutral-300 border-0 bg-transparent outline-none appearance-none cursor-pointer p-0 hover:opacity-70 transition-opacity"
+            class="inline-grid min-h-8 cursor-pointer appearance-none items-center justify-items-start whitespace-nowrap rounded-sm border-0 bg-transparent p-0 font-heading text-sm text-default transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-3 min-[360px]:text-base"
+            :aria-label="emailCopied ? 'Email copied' : 'Copy email address'"
             @click="copyEmail"
           >
-            <template v-if="emailCopied">
-              <span
-                ref="checkRef"
-                class="inline-flex min-w-0 items-center gap-1 text-green-400"
-              >
-                <span class="i-hugeicons-tick-02 size-4 shrink-0" aria-hidden="true" />
-                <span>Copied!</span>
-              </span>
-            </template>
-            <template v-else>
-              <span class="inline-flex min-w-0 items-center gap-1">
-                <span>Copy</span>
-                <span class="i-hugeicons-copy-01 size-4 shrink-0" aria-hidden="true" />
-                <span>email</span>
-              </span>
-            </template>
+            <span class="[grid-area:1/1]" :class="emailCopied ? 'invisible' : ''">{{ CONTACT_EMAIL }}</span>
+            <span v-if="emailCopied" ref="checkRef" class="[grid-area:1/1]">Copied!</span>
           </button>
           <a
             :href="LINKEDIN_URL"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-body text-neutral-300 no-underline hover:opacity-70 transition-opacity"
+            class="inline-flex min-h-8 items-center whitespace-nowrap rounded-sm font-heading text-sm text-default no-underline transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-3 min-[360px]:text-base"
           >LinkedIn</a>
           <a
             :href="X_URL"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-body text-neutral-300 no-underline hover:opacity-70 transition-opacity"
+            class="inline-flex min-h-8 items-center whitespace-nowrap rounded-sm font-heading text-sm text-default no-underline transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-3 min-[360px]:text-base"
           >X</a>
         </div>
       </div>

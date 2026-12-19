@@ -31,28 +31,7 @@ withDefaults(
       >
         {{ title }}
       </component>
-      <NuxtLink
-        v-if="link"
-        :to="link.to"
-        :external="link.external"
-        :target="link.external ? '_blank' : undefined"
-        :aria-label="link.ariaLabel"
-        class="inline-flex min-h-6 max-w-[45%] shrink-0 items-center gap-1.5 rounded-sm text-right font-heading text-sm text-muted no-underline hover:text-default hover:underline focus-visible:ring-2 focus-visible:ring-[var(--color-text-brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface-background)]"
-      >
-        <span class="min-w-0 [overflow-wrap:anywhere]">{{ link.label }}</span>
-        <svg
-          class="size-3.5 shrink-0"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="square"
-          stroke-linejoin="miter"
-          aria-hidden="true"
-        >
-          <path d="M4 12 12 4M5 4h7v7" />
-        </svg>
-      </NuxtLink>
+      <BaseSectionLink v-if="link" v-bind="link" class="max-w-[45%]" />
     </div>
     <p
       v-if="$slots.description"

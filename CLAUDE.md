@@ -1,6 +1,6 @@
 # fusiger.ch
 
-Bruna Fusiger's portfolio. Nuxt 4 (`app/` layout), Vue 3, TypeScript, UnoCSS (presetWind4), Nuxt Content v3, Nuxt Image, GSAP, three.js (origami intro only). Package manager: Bun.
+Bruna Fusiger's portfolio. Nuxt 4 (`app/` layout), Vue 3, TypeScript, UnoCSS (presetWind4), Nuxt Content v3, Nuxt Image, GSAP. Package manager: Bun.
 
 ## Commands
 
@@ -9,7 +9,6 @@ Bun lives in `~/.bun/bin` and is not on the default PATH: `export PATH="$HOME/.b
 - `bun run dev`: dev server (port 3000, or the next free one)
 - `bun run build`: production build, run it before calling work done
 - `bunx eslint .`: lint
-- `lab/origami`: standalone Vite prototype for the origami intro, `bun run dev` inside it (port 5180)
 
 ## Git
 
@@ -46,7 +45,7 @@ Bun lives in `~/.bun/bin` and is not on the default PATH: `export PATH="$HOME/.b
 - Shared state goes through `useState`, never module-level refs that leak between SSR requests.
 - Browser-only code runs in `onMounted` or behind `import.meta.client`. Never let `window`, `document` or `matchMedia` change the first render, or hydration breaks. Decide such things before paint (a head script) or after mount.
 - Use `<NuxtImg>` for images, `Lazy` prefixed components for anything below the fold, and `useHead` / `useSeoMeta` for head tags.
-- Heavy libraries (three.js, lottie) are loaded with dynamic `import()` only when needed, never in the entry chunk.
+- Heavy libraries (lottie, cobe) are loaded with dynamic `import()` only when needed, never in the entry chunk.
 - Clean up everything you start: listeners, observers, `requestAnimationFrame` loops, GSAP tweens, WebGL contexts (`dispose()` and `forceContextLoss()`).
 
 ## Performance and accessibility
@@ -56,12 +55,6 @@ Bun lives in `~/.bun/bin` and is not on the default PATH: `export PATH="$HOME/.b
 - Respect `prefers-reduced-motion`: show the final state, no intro.
 - Decorative canvases and images are `aria-hidden`. Everything interactive works with the keyboard and has a visible focus state.
 - Cap device pixel ratio for WebGL at 2 (1.5 on phones) and use the lighter path on small screens.
-
-## The origami intro
-
-- Tuned in `lab/origami` first, then ported to `app/utils/origami`. Keep the two in step: values live in `app/utils/origami/paperSettings.ts`.
-- `PaperBackground` draws the paper with plain WebGL (no three.js). The default layout renders it as a fixed, full-page background on pages that set `definePageMeta({ paperBackground: true })`: the homepage, work, garden and contact. Sections on those pages sit on the paper with no background of their own.
-- `OrigamiIntro` plays on the first load of the homepage. A head script hides the content before first paint (class `origami-intro` on `<html>`), the content fades in as the sheet lands, and three.js is disposed at the end. Skip button and Esc end it. Reduced motion skips it.
 
 ## Copy
 

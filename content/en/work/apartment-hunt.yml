@@ -15,7 +15,7 @@ tags:
 scrollytelling:
   - title: Role
     label: Design engineer
-    image: /media/illustrations/job.png
+    image: /media/illustrations/briefcase.png
 
   - title: Timeline
     label: Nov 2026 - Dec 2026
@@ -23,11 +23,11 @@ scrollytelling:
 
   - title: Team
     label: 1 design engineer
-    image: /media/illustrations/team.png
+    image: /media/illustrations/fist-bump.png
 
   - title: Tools
     label: Claude Code, Claude skills, Cloudflare R2
-    image: /media/illustrations/tool.png
+    image: /media/illustrations/hammer.png
 
 sections:
   - type: heading

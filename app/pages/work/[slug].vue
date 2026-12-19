@@ -82,6 +82,7 @@ useHead({
           <div class="flex flex-col gap-4 md:gap-6 w-full">
             <BaseSectionTitle
               as="h1"
+              size="large"
               :title="caseStudy.title"
               :link="caseStudy.liveUrl ? {
                 to: caseStudy.liveUrl,

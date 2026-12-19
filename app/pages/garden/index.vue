@@ -13,10 +13,6 @@ useHead({
   ],
 })
 
-definePageMeta({
-  paperBackground: true,
-})
-
 const GARDEN_TAG_LINE_SEP = /\s*·\s*/u
 
 function gardenItemTags(tags: string) {

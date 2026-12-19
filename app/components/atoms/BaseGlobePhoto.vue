@@ -4,7 +4,6 @@ import { nuxtImgRasterDefaults } from '~/utils/nuxtImgRasterDefaults'
 const props = defineProps<{
   src: string
   alt: string
-  caption: string
   tooltip?: string
 }>()
 
@@ -39,7 +38,7 @@ function onMouseLeave() {
 
 <template>
   <figure
-    class="m-0 flex w-[76px] flex-col gap-1 bg-white p-1 pb-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.15),0_1px_2px_rgba(0,0,0,0.1)] md:w-[104px] md:gap-1.5 md:p-1.5 md:pb-2"
+    class="m-0 flex w-[84px] flex-col rounded-xl bg-white p-1 shadow-[3px_4px_20px_0px_rgba(0,0,0,0.25)] md:w-[128px] md:rounded-2xl md:p-1.5"
     role="img"
     :aria-label="alt"
     :aria-describedby="hasTooltip ? tooltipId : undefined"
@@ -51,17 +50,10 @@ function onMouseLeave() {
       :src="src"
       :alt="alt"
       v-bind="nuxtImgRasterDefaults"
-      class="aspect-square w-full bg-neutral-100 object-cover pointer-events-none select-none"
-      sizes="(max-width:767px) 76px, 104px"
+      class="aspect-[7/8] w-full rounded-lg bg-neutral-100 object-cover pointer-events-none select-none md:rounded-[10px]"
+      sizes="(max-width:767px) 84px, 128px"
       loading="lazy"
     />
-    <figcaption
-      class="truncate text-center font-heading text-[9px] font-medium leading-3 text-neutral-700 md:text-[11px] md:leading-4"
-      aria-hidden="true"
-    >
-      {{ caption }}
-    </figcaption>
-
     <BaseCursorTooltip
       v-if="hasTooltip && tooltip"
       :id="tooltipId"

@@ -11,6 +11,7 @@ const props = withDefaults(
     src: string
     /** Pauses playback when another card is hovered. */
     paused?: boolean
+    still?: boolean
     loop?: boolean
     /**
      * Defer loading until the block is near the viewport (smaller initial payload).
@@ -23,6 +24,7 @@ const props = withDefaults(
   }>(),
   {
     paused: false,
+    still: false,
     loop: true,
     lazy: true,
     fit: 'slice',
@@ -31,6 +33,11 @@ const props = withDefaults(
 
 const rootRef = ref<HTMLElement | null>(null)
 const hostRef = ref<HTMLDivElement | null>(null)
+const isOnScreen = ref(true)
+
+useIntersectionObserver(rootRef, ([entry]) => {
+  isOnScreen.value = entry?.isIntersecting ?? true
+})
 
 let animation: AnimationItem | null = null
 let resizeObserver: ResizeObserver | null = null
@@ -38,7 +45,8 @@ let intersectionObserver: IntersectionObserver | null = null
 
 function syncPause() {
   if (!animation) return
-  if (props.paused) animation.pause()
+  if (props.still) animation.goToAndStop(animation.totalFrames - 1, true)
+  else if (props.paused || !isOnScreen.value) animation.pause()
   else animation.play()
 }
 
@@ -51,7 +59,7 @@ async function init() {
     container: hostRef.value,
     renderer: 'svg',
     loop: props.loop,
-    autoplay: !props.paused,
+    autoplay: !props.paused && !props.still,
     path: props.src,
     rendererSettings: {
       preserveAspectRatio: `xMidYMid ${props.fit}`,
@@ -130,7 +138,7 @@ watch(
   },
 )
 
-watch(() => props.paused, syncPause)
+watch(() => [props.paused, props.still, isOnScreen.value], syncPause)
 </script>
 
 <template>

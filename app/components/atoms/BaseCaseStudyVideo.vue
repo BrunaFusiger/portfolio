@@ -30,6 +30,7 @@ const reducedMotion = useReducedMotion()
 const videoRef = ref<HTMLVideoElement | null>(null)
 const loadGateRef = ref<HTMLElement | null>(null)
 const videoReady = ref(false)
+const isOnScreen = ref(true)
 
 const showVideo = computed(() => Boolean(props.src?.trim()))
 
@@ -37,6 +38,10 @@ const { canLoad } = useInViewOrPriorityLoad({
   hasSource: () => showVideo.value,
   priority: () => props.priority,
   target: loadGateRef,
+})
+
+useIntersectionObserver(loadGateRef, ([entry]) => {
+  isOnScreen.value = entry?.isIntersecting ?? true
 })
 
 const effectiveSrc = computed(() => {
@@ -120,14 +125,14 @@ function syncPlayback() {
   const el = videoRef.value
   if (!el || !effectiveSrc.value) return
   enforceMuted()
-  if (reducedMotion.value) {
+  if (reducedMotion.value || !isOnScreen.value) {
     el.pause()
   } else {
     el.play().catch(() => {})
   }
 }
 
-watch([reducedMotion, effectiveSrc], () => nextTick(() => syncPlayback()))
+watch([reducedMotion, effectiveSrc, isOnScreen], () => nextTick(() => syncPlayback()))
 
 watch(videoRef, () => nextTick(() => syncPlayback()))
 

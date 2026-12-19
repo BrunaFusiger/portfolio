@@ -19,15 +19,14 @@
     "@nuxt/fonts": "0.14.0",
     "@nuxt/image": "2.1.0",
     "@nuxtjs/sitemap": "8.5.0",
-    "@posthog/nuxt": "1.7.85",
     "@unocss/nuxt": "66.8.1",
     "better-sqlite3": "12.11.1",
     "cobe": "2.0.1",
     "gsap": "3.15.0",
     "lottie-web": "5.13.0",
     "nuxt": "4.5.2",
+    "posthog-js": "1.418.10",
     "swiper": "12.2.0",
-    "three": "0.187.0",
     "unocss": "66.8.1",
     "vue": "3.5.41",
     "vue-router": "5.2.0"
@@ -38,7 +37,6 @@
     "esbuild"
   ],
   "devDependencies": {
-    "@types/three": "0.187.0",
     "eslint": "10.9.0",
     "pintell": "0.3.10",
     "prettier": "3.9.6",
@@ -49,7 +47,6 @@
     "better-sqlite3": true,
     "esbuild": true,
     "core-js": false,
-    "unrs-resolver": false,
-    "@posthog/cli": false
+    "unrs-resolver": false
   }
 }

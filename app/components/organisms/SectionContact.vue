@@ -33,7 +33,7 @@ function handleClick(id: DoorId) {
       </div>
 
       <!-- Doors row -->
-      <div class="flex items-center justify-between w-full px-8 md:px-10">
+      <div class="flex items-center justify-between w-full px-8 sm:px-10">
         <component
           :is="id === 'email' ? 'button' : 'a'"
           v-for="id in doorIds"
@@ -47,30 +47,18 @@ function handleClick(id: DoorId) {
               ? 'Copy Email'
               : undefined
           "
-          class="flex flex-col items-center gap-2 w-[94px] md:w-[160px] no-underline cursor-pointer bg-transparent border-0 outline-none appearance-none p-0"
+          class="flex flex-col items-center gap-2 w-[94px] sm:w-[160px] no-underline cursor-pointer bg-transparent border-0 rounded-lg outline-none appearance-none p-0 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-4"
           @mouseenter="hoveredDoor = id"
           @mouseleave="hoveredDoor = null"
+          @focus="hoveredDoor = id"
+          @blur="hoveredDoor = null"
           @click="handleClick(id)"
         >
           <!-- Door: icon sits inside (behind swinging closed panel + open artwork when hovered) -->
           <div class="contact-door-frame">
             <BaseContactDoor :open="isDoorOpen(id)">
-              <span
-                v-if="id === 'linkedin'"
-                class="i-hugeicons-link-square-01 size-6 md:size-8 contact-door-icon"
-                aria-hidden="true"
-              />
-              <span
-                v-else-if="id === 'x'"
-                class="i-hugeicons-link-square-01 size-6 md:size-8 contact-door-icon"
-                aria-hidden="true"
-              />
-              <span
-                v-else
-                :class="emailCopied ? 'i-hugeicons-tick-02' : 'i-hugeicons-copy-01'"
-                class="size-6 md:size-8 contact-door-icon"
-                aria-hidden="true"
-              />
+              <BaseDrawnIcon v-if="id !== 'email'" name="arrow-up-right" class="size-6 text-white sm:size-9" />
+              <BaseDrawnIcon v-else :name="emailCopied ? 'smiley' : 'copy'" class="size-8 text-white sm:size-12" />
             </BaseContactDoor>
           </div>
 
@@ -81,10 +69,7 @@ function handleClick(id: DoorId) {
                 <span class="contact-door-label">Copied!</span>
               </template>
               <template v-else>
-                <span
-                  class="i-hugeicons-copy-01 size-4 contact-door-label-icon md:hidden"
-                  aria-hidden="true"
-                />
+                <BaseDrawnIcon name="copy" class="size-4 contact-door-label-icon md:hidden" />
 
                 <span class="contact-door-label">Email</span>
               </template>

@@ -205,20 +205,7 @@ const slidesPerViewBreakpoints = {
         aria-label="Previous slide"
         @click="slidePrev"
       >
-        <svg
-          class="size-[11px] shrink-0 text-default"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M15 18 9 12l6-6"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+        <BaseChevronIcon direction="left" />
       </BaseIconDisk>
       <BaseIconDisk
         as="button"
@@ -233,20 +220,7 @@ const slidesPerViewBreakpoints = {
         aria-label="Next slide"
         @click="slideNext"
       >
-        <svg
-          class="size-[11px] shrink-0 text-default"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="m9 18 6-6-6-6"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+        <BaseChevronIcon direction="right" />
       </BaseIconDisk>
 
       <div

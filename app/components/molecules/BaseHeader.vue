@@ -151,7 +151,9 @@ async function onMenuClose() {
       size="lg"
       interaction="button"
       class="lg:hidden"
-      aria-label="Toggle menu"
+      aria-label="Open menu"
+      aria-haspopup="dialog"
+      :aria-expanded="isMenuOpen"
       @click="openMenu"
     >
       <span

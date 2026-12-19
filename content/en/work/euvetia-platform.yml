@@ -31,16 +31,16 @@ tags:
 scrollytelling:
   - title: Role
     label: Founding product designer
-    image: /media/illustrations/job.png
+    image: /media/illustrations/briefcase.png
   - title: Timeline
     label: "2024 - 2026"
     image: /media/illustrations/calendar.png
   - title: Team
     label: 1 designer, 1 engineer
-    image: /media/illustrations/team.png
+    image: /media/illustrations/fist-bump.png
   - title: Tools
     label: Figma, FigJam, Directus, Linear
-    image: /media/illustrations/tool.png
+    image: /media/illustrations/hammer.png
 
 sections:
   - type: heading

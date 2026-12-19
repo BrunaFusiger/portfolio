@@ -121,8 +121,8 @@ export const TRAJECTORY_STOPS: readonly TrajectoryStop[] = [
         year: 2026,
       },
       {
-        src: '/media/about/zurich-3.jpeg',
-        alt: 'A laptop with code open at a study desk',
+        src: '/media/about/zurich-work-desk.jpg',
+        alt: 'A laptop with Figma open next to two coffees and a notebook, by a window in Zurich',
         year: 2026,
       },
     ],

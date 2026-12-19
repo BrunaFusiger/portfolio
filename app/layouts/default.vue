@@ -4,7 +4,6 @@ const footerInView = ref(false)
 
 const route = useRoute()
 const showFooter = computed(() => route.meta.hideFooter !== true)
-const showPaperBackground = computed(() => route.meta.paperBackground === true)
 
 useIntersectionObserver(
   () => unwrapElement(footerRef.value),
@@ -16,11 +15,7 @@ useIntersectionObserver(
 </script>
 
 <template>
-  <div class="site-shell" :class="{ isolate: showPaperBackground }">
-    <PaperBackground
-      v-if="showPaperBackground"
-      class="fixed inset-0 -z-1"
-    />
+  <div class="site-shell">
     <BaseHeader />
     <main class="site-main [padding-top:var(--site-header-h,5.5rem)]">
       <slot />

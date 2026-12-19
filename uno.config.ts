@@ -375,7 +375,7 @@ export default defineConfig({
     'contact-hero-title':
       'font-heading font-black text-inverse text-[48px] leading-[56px] md:text-[80px] md:leading-[88px]',
     'contact-door-frame':
-      'relative w-full aspect-[144/188] overflow-hidden bg-surface-brand rounded-b-2 px-2 pt-4 pb-3 md:pb-2',
+      'relative flex flex-col w-full aspect-[144/188] overflow-hidden bg-surface-brand rounded-b-2 px-2 pt-4 pb-3 md:pb-2',
     'contact-door-icon': 'text-white',
     'contact-door-label':
       'font-heading text-xs md:text-sm leading-5 text-muted',
